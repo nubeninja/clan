@@ -1,6 +1,6 @@
 ---
 name: compliance-gap
-description: SOC 2 and ISO/IEC 27001:2022 gap analysis from repo, IaC, CI/CD and policy evidence: gap register, framework crosswalk and prioritised remediation plan. Use when the user asks about SOC 2, ISO 27001, PCI DSS, HIPAA or NIST CSF readiness, a compliance gap analysis, control mapping, or which controls a system meets.
+description: "SOC 2 and ISO/IEC 27001:2022 gap analysis from repo, IaC, CI/CD and policy evidence: gap register, framework crosswalk and prioritised remediation plan. Use when the user asks about SOC 2, ISO 27001, PCI DSS, HIPAA or NIST CSF readiness, a compliance gap analysis, control mapping, or which controls a system meets."
 argument-hint: "[soc2|iso27001|both] [scope: repo, service or path]"
 metadata:
   version: "0.1.0"
