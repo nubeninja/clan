@@ -49,6 +49,23 @@ def frontmatter(text: str) -> dict[str, str]:
     return fields
 
 
+def unquoted_values(text: str) -> list[str]:
+    """Return frontmatter keys whose unquoted value is not a plain YAML string.
+
+    An unquoted `: `, trailing `:` or ` #` is a syntax error or a comment in YAML. Claude Code
+    tolerates it, but strict parsers in other tools drop the whole block.
+    """
+    match = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+    if not match:
+        return []
+    keys = []
+    for line in match.group(1).splitlines():
+        field = re.match(r"^\s*([A-Za-z][\w-]*):\s+(.+?)\s*$", line)
+        if field and field.group(2)[0] not in "\"'" and re.search(r":\s|:$|\s#", field.group(2)):
+            keys.append(field.group(1))
+    return keys
+
+
 def check_evals(plugin_dir: Path) -> list[str]:
     """Every eval case under evals/ has case.yaml, a non-empty prompt.md and graders/*.md."""
     errors: list[str] = []
@@ -151,7 +168,10 @@ def check() -> list[str]:
         for skill_md in sorted(plugin_dir.glob("skills/*/SKILL.md")):
             skill_dir = skill_md.parent
             rel = skill_dir.relative_to(ROOT)
-            fm = frontmatter(skill_md.read_text(encoding="utf-8"))
+            text = skill_md.read_text(encoding="utf-8")
+            for key in unquoted_values(text):
+                errors.append(f"{rel}/SKILL.md: put double quotes around {key}; it holds a colon or # that breaks YAML")
+            fm = frontmatter(text)
             skill_name = fm.get("name") or skill_dir.name
             description = fm.get("description", "")
             if not description:

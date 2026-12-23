@@ -10,3 +10,7 @@ section below as its GitHub release notes; see [docs/RELEASING.md](../../docs/RE
 ### Added
 
 - First tagged release at 1.0.2. Versions up to and including 1.0.2 shipped from `main` without tags; from now on each release is tagged `archwyn-vX.Y.Z` and the marketplace installs that tag.
+
+### Changed
+
+- Removed three lines from `CLAUDE.md` that repeated the root `CLAUDE.md` or `.gitignore`.
