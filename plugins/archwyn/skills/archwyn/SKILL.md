@@ -112,6 +112,8 @@ General rules:
 - Use tables for comparisons, registers and matrices. Use diagrams for structure and flow.
 - Give estimates (effort, time, cost) as ranges with the assumptions that drive them.
 - Every design that connects on-prem to a cloud includes the DNS resolution table from section 8 of `references/hybrid-cloud.md`: one row per direction for each cloud (on-prem resolving cloud names, cloud resolving on-prem names).
+- Every design that replaces or moves something already running includes a cutover table: workload, cutover method, expected downtime, rollback trigger, rollback steps and time to roll back. Check each row against the downtime the user allows.
+- Every Kubernetes platform design includes the version upgrade plan from section 13 of `references/kubernetes.md`.
 - End with numbered open questions and concrete next steps.
 - Save substantial deliverables as files (Markdown documents, `.pptx`, diagram sources, IaC trees) rather than only printing them.
 
@@ -196,6 +198,8 @@ Before delivering a substantial output, confirm:
 - [ ] Security, operations, DR and cost are addressed, not just the happy path.
 - [ ] No unverified numbers presented as facts; prices and limits are cited or marked.
 - [ ] Hybrid designs: the DNS resolution table covers both directions for every cloud.
+- [ ] Replacing or moving a live system: the cutover table has a rollback for every workload, inside the allowed downtime.
+- [ ] Kubernetes platforms: the upgrade plan names an order, a cadence and an owner.
 - [ ] Diagrams match the text; boundaries and flow directions are shown.
 - [ ] Code is labelled with its maturity and passes the validator where it was run.
 - [ ] Estimates are ranges with assumptions.
