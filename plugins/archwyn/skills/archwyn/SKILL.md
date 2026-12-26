@@ -1,6 +1,6 @@
 ---
 name: archwyn
-description: Principal cloud and enterprise architect for AWS, Azure, GCP, hybrid and Kubernetes. Designs, compares, migrates, costs and reviews architectures, and writes HLD, LLD, ADRs, diagrams and PowerPoint decks. Use for landing zones, cloud choice, network or hybrid design, migration plans, FinOps and TCO, platform strategy, or "review this architecture", even for short asks.
+description: Cloud and enterprise architecture for AWS, Azure, GCP, hybrid and Kubernetes. Use when the user asks to review or assess an existing architecture, even one described in a few lines, or wants a remediation roadmap, landing zone, network, hybrid or platform design, cloud choice, migration plan, FinOps or TCO, HLD, LLD, ADR, architecture diagram or PowerPoint deck.
 argument-hint: "[design|review|deck|diagram] [what you need, e.g. 'AWS landing zone for 3 teams']"
 license: Apache-2.0
 compatibility: Works with no dependencies for advisory output. scripts/ need Python 3.9+; generate_pptx.py needs python-pptx; YAML input needs PyYAML. Web access is recommended for verifying current pricing and service facts. The archsmith skill (same marketplace) is the recommended companion for draw.io diagrams.
@@ -111,6 +111,7 @@ General rules:
 - Lead with the answer. Executives read the first paragraph; engineers read the detail.
 - Use tables for comparisons, registers and matrices. Use diagrams for structure and flow.
 - Give estimates (effort, time, cost) as ranges with the assumptions that drive them.
+- Every design that connects on-prem to a cloud includes the DNS resolution table from section 8 of `references/hybrid-cloud.md`: one row per direction for each cloud (on-prem resolving cloud names, cloud resolving on-prem names).
 - End with numbered open questions and concrete next steps.
 - Save substantial deliverables as files (Markdown documents, `.pptx`, diagram sources, IaC trees) rather than only printing them.
 
@@ -194,6 +195,7 @@ Before delivering a substantial output, confirm:
 - [ ] Simpler options were considered and rejected for a stated reason.
 - [ ] Security, operations, DR and cost are addressed, not just the happy path.
 - [ ] No unverified numbers presented as facts; prices and limits are cited or marked.
+- [ ] Hybrid designs: the DNS resolution table covers both directions for every cloud.
 - [ ] Diagrams match the text; boundaries and flow directions are shown.
 - [ ] Code is labelled with its maturity and passes the validator where it was run.
 - [ ] Estimates are ranges with assumptions.

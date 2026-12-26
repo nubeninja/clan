@@ -132,7 +132,7 @@ Design: two circuits in two locations for critical workloads plus VPN backup; BG
 - Topology diagram (hub/spokes, regions, hybrid links, inspection points, boundaries).
 - IP plan table and IPAM configuration.
 - Routing design (route tables per segment, BGP policy).
-- DNS design (zones, resolvers, forwarding).
+- DNS design (zones, resolvers, forwarding); for hybrid networks, the two-way DNS resolution table in `hybrid-cloud.md` section 8.
 - Security design (firewall policy model, segmentation matrix showing which segments can talk on which ports).
 - Connectivity design (circuits, locations, bandwidth, failover behaviour).
 - Cost drivers (transit, NAT, egress, circuits).
