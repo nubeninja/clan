@@ -108,10 +108,10 @@
       "source": {
         "source": "github",
         "repo": "nubeninja/gaugeloom",
-        "ref": "v0.1.0-beta.2"
+        "ref": "v0.1.0-beta.4"
       },
       "description": "Designs AWS monitoring from your infrastructure code: budgeted SLO burn-rate and CloudWatch alerts, dashboards, Prometheus rules with YACE and Grafana, with a reason and responder action for every alert. Lives in its own repo.",
-      "version": "0.1.0-beta.2",
+      "version": "0.1.0-beta.4",
       "license": "Apache-2.0",
       "keywords": [
         "observability",
