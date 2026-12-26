@@ -7,6 +7,11 @@ section below as its GitHub release notes; see [docs/RELEASING.md](../../docs/RE
 
 ## [Unreleased]
 
+### Changed
+
+- Consulting rule 1, the "ask before writing" rule and `/archwyn:design`: answer in full with labelled assumptions, and ask first only when no design is possible without the answer.
+- Reference reading now follows the routing table row that matches the request, instead of a limit of 1 or 2 files that the table contradicted.
+
 ### Added
 
 - First tagged release at 1.0.2. Versions up to and including 1.0.2 shipped from `main` without tags; from now on each release is tagged `archwyn-vX.Y.Z` and the marketplace installs that tag.
