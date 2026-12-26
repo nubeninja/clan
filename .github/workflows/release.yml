@@ -77,6 +77,8 @@ jobs:
           claude plugin validate .
           claude plugin validate "plugins/${PLUGIN}"
           python3 scripts/check_repo.py --evals-only "plugins/${PLUGIN}"
+      - name: Set up the eval sandbox
+        uses: ./.github/actions/setup-eval-sandbox
       - name: Authenticate to Claude (workload identity federation)
         uses: ./.github/actions/anthropic-federation
         with:
@@ -96,9 +98,12 @@ jobs:
           claude auth status || true   # shows which credential source won
           set -o pipefail
           claude plugin eval "plugins/${PLUGIN}" --trust-plugin --no-publish --runs 1 \
-            --threshold 0.8 --max-cost-usd 5 --allow-tools Write Edit Bash 2>&1 | tee eval.log
+            --threshold 0.8 --max-cost-usd 5 --model sonnet --judge-model sonnet --allow-tools Write Edit Bash 2>&1 | tee eval.log
           delim="EVAL_$(openssl rand -hex 8)"
           { echo "summary<<${delim}"; tail -n 25 eval.log; echo "${delim}"; } >> "$GITHUB_OUTPUT"
+      - name: Stop Anthropic federation
+        if: ${{ always() }}
+        uses: ./.github/actions/anthropic-federation-stop
       - name: Plugin tests (when the plugin has them)
         env:
           PLUGIN: ${{ steps.tag.outputs.plugin }}
