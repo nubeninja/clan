@@ -20,6 +20,10 @@ on:
         description: Run the plugin's eval suite against Claude Sonnet (uses API credits; needs a plugin name)
         type: boolean
         default: false
+      case:
+        description: Run only the eval cases that match this name or glob (empty for all), e.g. eks-*
+        type: string
+        default: ""
       eval-effort:
         description: Effort level for the agent under test (low, medium, high, xhigh, max)
         type: choice
@@ -117,6 +121,7 @@ jobs:
     with:
       plugin: ${{ matrix.plugin }}
       run-evals: ${{ github.event_name == 'workflow_dispatch' && inputs.run-evals }}
+      case: ${{ github.event_name == 'workflow_dispatch' && inputs.case || '' }}
       eval-effort: ${{ github.event_name == 'workflow_dispatch' && inputs.eval-effort || 'medium' }}
       baseline: ${{ github.event_name != 'workflow_dispatch' || inputs.baseline }}
     secrets:
