@@ -37,6 +37,8 @@ File names: `<YYYY-MM-DD>_<source>_<what>.<ext>`. Keep the raw export (JSON, CSV
 
 ## 3. Collect
 
+Before you start, tell the user in a sentence or two what you plan to do. While you work, give a short update alongside your next tool call when you start a new control area, change your plan, or launch something slow.
+
 Load `references/collectors.md` for commands by control area. For every item:
 
 1. Run read-only commands only. Do not change settings to make evidence look better during collection.
