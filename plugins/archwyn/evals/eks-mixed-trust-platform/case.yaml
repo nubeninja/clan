@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: eks-mixed-trust-platform
+expected_outcome: |
+  Isolates card payments and customer-supplied code at the right boundary, fixes pod IP exhaustion with new address space, questions Istio and one cluster per team for a three-person team, and moves payments with a tested rollback.
