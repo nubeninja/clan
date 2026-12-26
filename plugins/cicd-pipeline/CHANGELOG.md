@@ -7,6 +7,10 @@ section below as its GitHub release notes; see [docs/RELEASING.md](../../docs/RE
 
 ## [Unreleased]
 
+### Changed
+
+- The final summary now lists every changed file and anything that failed, was assumed, or was not read or tested.
+
 ### Added
 
 - First tagged release at 0.1.0. Versions up to and including 0.1.0 shipped from `main` without tags; from now on each release is tagged `cicd-pipeline-vX.Y.Z` and the marketplace installs that tag.

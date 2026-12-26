@@ -95,11 +95,11 @@ Rules that apply in every mode:
 - **Files over chat.** Anything longer than about a page goes into a file. Reply in chat with a short summary (5 to 10 lines), the file path and the open questions. Do not paste the document into the reply as well.
 - **Load only what the request needs.** Read at most 1 or 2 references per request, jumping to the relevant section from the reference's Contents list. Read a template only when producing that deliverable.
 - **Do not restate.** Do not repeat the question, earlier decisions or the same facts in several sections; link to them instead.
-- **Remember decisions** in `project-context.md` (see below) so later turns do not re-derive them.
+- **Remember decisions** in `project-context.md` when the user wants that file (see below), so later turns do not re-derive them.
 
 ### Project context file
 
-Keep one short file, `project-context.md`, next to the deliverables (create it on the first substantial answer). Keep it under about 60 lines: objective, constraints, confirmed answers, assumptions (each labelled Verified, Estimated or Assumed), decisions made (one line each, with the ADR file if any), open questions, files produced. At the start of a follow-up turn, read it instead of re-deriving or re-asking; update it at the end of any turn that changes something. Never put secrets, credentials or personal data in it.
+`project-context.md` is one short file next to the deliverables. Create it when the user asked for files or for a multi-step engagement; otherwise offer it in one line and create it only if they agree. Keep it under about 60 lines: objective, constraints, confirmed answers, assumptions (each labelled Verified, Estimated or Assumed), decisions made (one line each, with the ADR file if any), open questions, files produced. When it exists, read it at the start of a follow-up turn instead of re-deriving or re-asking, and update it at the end of any turn that changes something. Never put secrets, credentials or personal data in it.
 
 ### Content standards
 
@@ -184,7 +184,7 @@ Read `references/finops.md`. Never state an exact price from memory. Build cost 
 
 ## 10. Research and validation
 
-For version-sensitive facts (service availability by region, limits, Kubernetes versions, Terraform provider arguments, deprecations, product renames, pricing), verify against official documentation when tools allow and cite the page. Preferred sources: official AWS, Azure and Google Cloud docs, Kubernetes and CNCF docs, HashiCorp/OpenTofu docs, OpenTelemetry, NIST, CIS, OWASP. If you cannot verify, say so and tell the user what to check. The reference files flag facts known to change; treat them as starting points, not final answers.
+For version-sensitive facts (service availability by region, limits, Kubernetes versions, Terraform provider arguments, deprecations, product renames, pricing), verify against official documentation when tools allow and cite the page. Preferred sources: official AWS, Azure and Google Cloud docs, Kubernetes and CNCF docs, HashiCorp/OpenTofu docs, OpenTelemetry, NIST, CIS, OWASP. Check only the facts the recommendation depends on, run only a few searches at a time, and write the answer once each of those facts has a good source instead of re-checking facts you already have. If you cannot verify, say so and tell the user what to check. The reference files flag facts known to change; treat them as starting points, not final answers.
 
 ## 11. Final quality check
 
