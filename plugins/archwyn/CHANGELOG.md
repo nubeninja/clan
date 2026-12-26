@@ -13,6 +13,7 @@ section below as its GitHub release notes; see [docs/RELEASING.md](../../docs/RE
 - Research has a stopping point: check only the facts the recommendation depends on, and answer once each has a good source.
 - Consulting rule 1, the "ask before writing" rule and `/archwyn:design`: answer in full with labelled assumptions, and ask first only when no design is possible without the answer.
 - Reference reading now follows the routing table row that matches the request, instead of a limit of 1 or 2 files that the table contradicted.
+- Standard and Quick answers now stand alone in the reply instead of moving the design into a file, and the "ask before writing" rule no longer stops at questions when a design is possible.
 
 ### Added
 

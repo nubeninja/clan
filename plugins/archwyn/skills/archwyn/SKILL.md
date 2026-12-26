@@ -92,7 +92,7 @@ Pick the mode from the request, say which one you chose in a few words, and let 
 
 Rules that apply in every mode:
 - **Answer first; ask only when blocked.** Follow section 1 rule 1: state assumptions, give the design, end with the questions that would change it. Stop after questions only when no design is possible without them.
-- **Files over chat.** Anything longer than about a page goes into a file. Reply in chat with a short summary (5 to 10 lines), the file path and the open questions. Do not paste the document into the reply as well.
+- **The reply must stand alone.** In Quick and Standard mode put the recommendation, the design and the key decisions with their trade-offs in the chat reply itself (about one to two pages), so the user can judge it without opening anything. Use files only for Full mode, decks, diagrams, IaC and other deliverables the user asked for, or content too long for the reply; then still summarise the essentials in the reply and name the file.
 - **Load only what the request needs.** For a Quick answer, read the one most relevant reference. Otherwise read the files in the section 3 row that best matches the request, and open another row's files only when a decision depends on them. Jump to the relevant section from each reference's Contents list. Read a template only when producing that deliverable.
 - **Do not restate.** Do not repeat the question, earlier decisions or the same facts in several sections; link to them instead.
 - **Remember decisions** in `project-context.md` when the user wants that file (see below), so later turns do not re-derive them.

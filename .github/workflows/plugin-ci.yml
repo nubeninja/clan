@@ -16,6 +16,16 @@ on:
         required: false
         type: boolean
         default: false
+      eval-effort:
+        description: Effort level for the agent under test (low, medium, high, xhigh or max); recorded in every report
+        required: false
+        type: string
+        default: medium
+      baseline:
+        description: Also run every case without the plugin, to score the plugin against a baseline (doubles the cost)
+        required: false
+        type: boolean
+        default: true
     secrets:
       ANTHROPIC_ORGANIZATION_ID:
         required: false
@@ -67,6 +77,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-claude-cli
+      - name: Set up the eval sandbox
+        uses: ./.github/actions/setup-eval-sandbox
       - name: Authenticate to Claude (workload identity federation)
         uses: ./.github/actions/anthropic-federation
         with:
@@ -77,7 +89,42 @@ jobs:
       - name: Run eval suite
         env:
           PLUGIN: ${{ inputs.plugin }}
+          EVAL_EFFORT: ${{ inputs.eval-effort }}
+          BASELINE: ${{ inputs.baseline }}
         run: |
+          if [ ! -d "plugins/${PLUGIN}/evals" ]; then
+            echo "${PLUGIN} has no eval suite of its own (bundles carry none); skipping."
+            exit 0
+          fi
           claude auth status || true   # shows which credential source won
-          claude plugin eval "plugins/${PLUGIN}" --trust-plugin --no-publish \
-            --runs 1 --threshold 0.8 --max-cost-usd 5 --allow-tools Write Edit Bash
+          mkdir -p eval-out
+          status=0
+          args=(--trust-plugin --no-publish --runs 1 --concurrency 4 --threshold 0.8 --max-cost-usd 5
+            --allow-tools Write Edit Bash --output-dir eval-out --report eval-out/report.html)
+          model=sonnet   # the latest Sonnet, for the agent under test and the judge; never Opus or Fable
+          args+=(--model "$model" --judge-model "$model")
+          effort="${EVAL_EFFORT:-medium}"
+          case "$effort" in low|medium|high|xhigh|max) ;; *) echo "::error::eval-effort must be low, medium, high, xhigh or max, got ${effort}"; exit 1 ;; esac
+          export CLAUDE_CODE_EFFORT_LEVEL="$effort"   # inherited by the agent processes the eval starts
+          echo "Agent and judge model: ${model}, effort: ${effort}, baseline: ${BASELINE}"
+          printf '{"plugin":"%s","model":"%s","effort":"%s","baseline":%s,"judge_model":"%s"}\n' "$PLUGIN" "$model" "$effort" "$BASELINE" "$model" > eval-out/run-info.json
+          if [ "$BASELINE" != "true" ]; then args+=(--ablation none); fi
+          claude plugin eval "plugins/${PLUGIN}" "${args[@]}" 2>&1 | tee eval-out/eval.log || status=$?
+          {
+            echo "### Evals: ${PLUGIN} (agent model: ${model}, effort: ${effort})"
+            echo '```'
+            sed -E 's/\x1b\[[0-9;]*m//g' eval-out/eval.log | tail -n 60
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+      - name: Stop Anthropic federation
+        if: ${{ always() }}
+        uses: ./.github/actions/anthropic-federation-stop
+      - name: Keep the eval report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: eval-${{ inputs.plugin }}
+          path: eval-out/
+          if-no-files-found: ignore
+          retention-days: 14

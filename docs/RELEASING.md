@@ -211,5 +211,6 @@ So only this repository, on `main`, `release/*` or a tag, for a push or a manual
 requests never match, and they get no OIDC token or secrets anyway. Secrets, all repository
 secrets: `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_FEDERATION_RULE_ID`,
 `ANTHROPIC_SERVICE_ACCOUNT_ID`, `ANTHROPIC_WORKSPACE_ID` (IDs, not credentials). To run the evals
-by hand: Actions > CI > Run workflow on `main`, tick `run-evals`. If `claude auth status` in the
+by hand: Actions > CI > Run workflow on `main`, name one `plugin`, tick `run-evals`, and tick `baseline`
+to compare with no plugin. Agent and judge always run on the latest Sonnet. If `claude auth status` in the
 job log does not show federation, check the rule and the Console's authentication history.
