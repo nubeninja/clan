@@ -61,6 +61,10 @@ plugin release is tagged `<name>-vX.Y.Z` with those notes as its GitHub release.
 - `release-archsmith.yml` also checks the archsmith CHANGELOG and publishes the same notes,
   source archive, checksum and provenance as the other plugins, alongside the npm package.
 
+### External plugins
+
+- gaugeloom 0.1.0-beta.2 -> 0.1.0-beta.4 ([release](https://github.com/nubeninja/gaugeloom/releases/tag/v0.1.0-beta.4))
+
 ## 2026-12-13
 
 ### Changed
