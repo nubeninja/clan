@@ -13,6 +13,7 @@ section below as its GitHub release notes; see [docs/RELEASING.md](../../docs/RE
 - Research has a stopping point: check only the facts the recommendation depends on, and answer once each has a good source.
 - Consulting rule 1, the "ask before writing" rule and `/archwyn:design`: answer in full with labelled assumptions, and ask first only when no design is possible without the answer.
 - Reference reading now follows the routing table row that matches the request, instead of a limit of 1 or 2 files that the table contradicted.
+- Designs that replace or move a live system include a cutover table with a rollback for each workload, and Kubernetes platform designs include a version upgrade plan.
 - Hybrid designs must include a DNS resolution table that covers both directions (on-prem to cloud and cloud to on-prem) for every cloud in scope.
 - The skill description now leads with architecture reviews, so a pasted architecture with "review this" should load archwyn.
 - Evals: added `eks-mixed-trust-platform` (payments, customer-supplied code, exhausted IP space, a three-person team) and `routing-terraform-plan`. Parked `eks-multi-team-platform`, which the model passes without the plugin.

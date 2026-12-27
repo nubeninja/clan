@@ -16,6 +16,11 @@ on:
         required: false
         type: boolean
         default: false
+      case:
+        description: Run only the eval cases that match this name or glob; empty runs every case
+        required: false
+        type: string
+        default: ""
       eval-effort:
         description: Effort level for the agent under test (low, medium, high, xhigh or max); recorded in every report
         required: false
@@ -90,6 +95,7 @@ jobs:
         env:
           PLUGIN: ${{ inputs.plugin }}
           EVAL_EFFORT: ${{ inputs.eval-effort }}
+          EVAL_CASE: ${{ inputs.case }}
           BASELINE: ${{ inputs.baseline }}
         run: |
           if [ ! -d "plugins/${PLUGIN}/evals" ]; then
@@ -110,6 +116,10 @@ jobs:
           export CLAUDE_CODE_EFFORT_LEVEL="$effort"   # inherited by the agent processes the eval starts
           echo "Agent model: ${model}, judge model: ${judge}, effort: ${effort}, baseline: ${BASELINE}"
           printf '{"plugin":"%s","model":"%s","effort":"%s","baseline":%s,"judge_model":"%s"}\n' "$PLUGIN" "$model" "$effort" "$BASELINE" "$judge" > eval-out/run-info.json
+          if [ -n "$EVAL_CASE" ]; then
+            case "$EVAL_CASE" in *[!a-z0-9*-]*) echo "::error::case may only hold a-z, 0-9, - and *, got ${EVAL_CASE}"; exit 1 ;; esac
+            args+=(--case "$EVAL_CASE")
+          fi
           if [ "$BASELINE" != "true" ]; then args+=(--ablation none); fi
           claude plugin eval "plugins/${PLUGIN}" "${args[@]}" 2>&1 | tee eval-out/eval.log || status=$?
           {

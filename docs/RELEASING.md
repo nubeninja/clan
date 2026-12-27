@@ -212,5 +212,5 @@ requests never match, and they get no OIDC token or secrets anyway. Secrets, all
 secrets: `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_FEDERATION_RULE_ID`,
 `ANTHROPIC_SERVICE_ACCOUNT_ID`, `ANTHROPIC_WORKSPACE_ID` (IDs, not credentials). To run the evals
 by hand: Actions > CI > Run workflow on `main`, name one `plugin`, tick `run-evals`, and tick `baseline`
-to compare with no plugin. The agent always runs on the latest Sonnet, the judge on Haiku. If `claude auth status` in the
+to compare with no plugin. Fill in `case` to run only matching cases, which costs less. The agent always runs on the latest Sonnet, the judge on Haiku. If `claude auth status` in the
 job log does not show federation, check the rule and the Console's authentication history.

@@ -133,6 +133,17 @@ Set requests based on observed usage; limits for memory; consider not setting CP
 
 Patterns: replicated (same apps in several clusters behind global LB), partitioned (different apps per cluster), and federated service discovery (mesh multi-cluster, Cilium Cluster Mesh, GKE multi-cluster services). Management via GitOps ApplicationSets / Flux with cluster-specific overlays, fleet tooling (GKE fleets, Azure Kubernetes Fleet Manager, OpenShift ACM, Rancher). Keep clusters as identical as possible; drift is the main operational risk.
 
+**Version upgrade plan (required in every platform design).** Managed control planes drop out of support on a schedule, so a platform without an upgrade routine becomes an emergency within a year or two. Every extra cluster adds to this work, so use the plan to test whether the team can run the cluster count you propose. State:
+
+| Item | What to decide |
+|---|---|
+| Order | Non-production first, then the least critical production cluster, then the most critical or regulated one, with a soak period between them |
+| Cadence | How often, tied to the provider's support calendar (verify it) |
+| Method | In place, one minor version at a time with the control plane before the nodes, or blue/green clusters when rollback matters more than cost |
+| Checks before | Deprecated API scan, add-on and controller compatibility, PodDisruptionBudgets that allow draining |
+| Rollback | What can be undone and until when. EKS can return to the previous minor version for a limited window after an in-place upgrade (7 days per the EKS "Rollback cluster" docs when checked in December 2026; confirm before relying on it). Check AKS and GKE separately. Outside the window, the way back is a parallel cluster or a rebuild from IaC and GitOps |
+| Owner | Who runs it and how much of the team's time it takes per cluster |
+
 ## 14. Production readiness checklist
 
 - [ ] Cluster created by IaC, add-ons by GitOps, versions pinned and within provider support.
