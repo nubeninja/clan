@@ -1,6 +1,6 @@
 ---
 name: threat-model
-description: Builds threat models for apps, APIs, AI features, cloud and Kubernetes: data flow diagram, trust boundaries, STRIDE threats (LINDDUN for personal data), risk ratings and mitigations backed by repo evidence. Use when the user asks for a threat model, STRIDE or abuse-case analysis, attack surface review, or a security design review.
+description: "Builds threat models for apps, APIs, AI features, cloud and Kubernetes: data flow diagram, trust boundaries, STRIDE threats (LINDDUN for personal data), risk ratings and mitigations backed by repo evidence. Use when the user asks for a threat model, STRIDE or abuse-case analysis, attack surface review, or a security design review."
 argument-hint: "[system, feature or path] [focus, e.g. api, privacy, cloud, llm]"
 metadata:
   version: "0.1.0"

@@ -18,6 +18,7 @@ section below as its GitHub release notes; see [docs/RELEASING.md](../../docs/RE
 - The skill description now leads with architecture reviews, so a pasted architecture with "review this" should load archwyn.
 - Evals: added `eks-mixed-trust-platform` (payments, customer-supplied code, exhausted IP space, a three-person team) and `routing-terraform-plan`. Parked `eks-multi-team-platform`, which the model passes without the plugin.
 - Standard and Quick answers now stand alone in the reply instead of moving the design into a file, and the "ask before writing" rule no longer stops at questions when a design is possible.
+- Removed three lines from `CLAUDE.md` that repeated the root `CLAUDE.md` or `.gitignore`.
 
 ### Added
 

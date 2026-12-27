@@ -10,3 +10,7 @@ section below as its GitHub release notes; see [docs/RELEASING.md](../../docs/RE
 ### Added
 
 - First tagged release at 0.1.0. Versions up to and including 0.1.0 shipped from `main` without tags; from now on each release is tagged `threat-model-vX.Y.Z` and the marketplace installs that tag.
+
+### Fixed
+
+- Quoted the `threat-model` skill description so its frontmatter is valid YAML for strict parsers.

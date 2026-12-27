@@ -46,6 +46,8 @@ plugin release is tagged `<name>-vX.Y.Z` with those notes as its GitHub release.
 - archwyn CI and release install `requirements-ci.txt`, locked with hashes.
 - The repo checker requires every skill description to say "Use when" in under 400 characters,
   and every skill to have an `argument-hint` (added to archsmith; gitops' description trimmed).
+- The repo checker rejects unquoted `SKILL.md` frontmatter values that hold a colon or ` #`, which strict
+  YAML parsers cannot read (fixed in threat-model, gitops and compliance-gap).
 
 ### Changed
 
