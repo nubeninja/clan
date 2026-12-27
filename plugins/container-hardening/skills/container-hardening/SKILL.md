@@ -74,9 +74,11 @@ Also check: image by digest, liveness and readiness probes, no `hostNetwork`/`ho
 1. Findings table: Severity, File:line, Finding, Fix. **Critical**: secrets in the image, privileged or root with host access. **High**: root user, unpinned base, known critical CVEs with a fix available. **Medium**: no multi-stage, writable root filesystem, missing probes or limits. **Low**: size and hygiene.
 2. The hardened Dockerfile and manifest (or diffs), with a comment on any choice that changes runtime behaviour, such as a read-only filesystem needing an `emptyDir` for `/tmp`.
 3. How to verify: build, run as non-root, scan, and the expected image size change if you measured it.
+4. What changed and what is unproven: every file you changed, and anything important that failed, that you assumed, or that you did not read or test (for example "image not built, so startup as non-root is untested"). State as fact only what your tool results show.
 
 ## 5. Rules
 
+- When the user asks for a review, do not edit their files: give the findings and the hardened versions in the reply. Edit files only when they ask you to fix, harden or write them, and make the smallest change that fully does that. Suggest anything beyond it instead of doing it.
 - Do not push images, sign with real keys, or apply manifests without asking.
 - Never print secrets found in a Dockerfile, image history or manifest; say where they are and that they must be rotated.
 - Check that the hardened image still starts: a non-root user may need file ownership changes (`COPY --chown`) and writable paths.

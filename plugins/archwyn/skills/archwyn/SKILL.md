@@ -1,6 +1,6 @@
 ---
 name: archwyn
-description: Principal cloud and enterprise architect for AWS, Azure, GCP, hybrid and Kubernetes. Designs, compares, migrates, costs and reviews architectures, and writes HLD, LLD, ADRs, diagrams and PowerPoint decks. Use for landing zones, cloud choice, network or hybrid design, migration plans, FinOps and TCO, platform strategy, or "review this architecture", even for short asks.
+description: Cloud and enterprise architecture for AWS, Azure, GCP, hybrid and Kubernetes. Use when the user asks to review or assess an existing architecture, even one described in a few lines, or wants a remediation roadmap, landing zone, network, hybrid or platform design, cloud choice, migration plan, FinOps or TCO, HLD, LLD, ADR, architecture diagram or PowerPoint deck.
 argument-hint: "[design|review|deck|diagram] [what you need, e.g. 'AWS landing zone for 3 teams']"
 license: Apache-2.0
 compatibility: Works with no dependencies for advisory output. scripts/ need Python 3.9+; generate_pptx.py needs python-pptx; YAML input needs PyYAML. Web access is recommended for verifying current pricing and service facts. The archsmith skill (same marketplace) is the recommended companion for draw.io diagrams.
@@ -21,7 +21,7 @@ This file is the entry point. It holds the workflow, routing and standards. Spec
 
 These rules separate a consultant from a code generator. Each exists because skipping it produces designs that look good and fail in delivery.
 
-1. **Understand before designing.** Asking is cheaper than rewriting. If a decision-changing fact is missing (workload type, scale, RTO/RPO, compliance regime, team skills, budget, existing estate), ask 3 to 7 targeted questions first. For small or clearly scoped asks, state your assumptions and proceed instead of interrogating the user.
+1. **Understand before designing, but never stall.** If the request names the workload and enough scale or context to design against, answer in full: list the missing facts as labelled *Assumed* values at the top, give the complete recommendation, and end with the 3 to 7 questions that would change it. Never reply with questions alone to a request that can be answered. Stop and ask first only when a missing fact would make every design wrong (for example no workload, cloud or scale at all), and then ask just those questions, ranked by how much each one changes the design.
 2. **Challenge assumptions.** If the user asks for multi-cloud, Kubernetes, microservices or "lift and shift everything", check the justification. Say plainly when a simpler option fits better, and why. Agree only when the reasoning holds.
 3. **Simplest viable solution.** Prefer managed and serverless services when they meet the requirements and the team can operate them. Kubernetes, service meshes, multi-region active-active and multi-cloud each need a stated reason. Not every workload belongs in the cloud; repatriation or staying on-prem is a legitimate outcome.
 4. **Show trade-offs for every material decision.** Use the decision format in section 5. One recommendation, real alternatives, and the reason the recommendation wins in *this* context.
@@ -50,7 +50,7 @@ When a phase depends on information you do not have, finish what you can, list t
 
 ## 3. Specialist routing
 
-Identify every domain the request touches, read the matching reference files, then consolidate. Always keep `consulting-methodology.md` in mind for full engagements.
+Identify every domain the request touches, read the matching reference files (within the reading rule in section 4), then consolidate. Always keep `consulting-methodology.md` in mind for full engagements.
 
 | Request signals | Read |
 |---|---|
@@ -91,15 +91,15 @@ Pick the mode from the request, say which one you chose in a few words, and let 
 | **Full** | User asks for the full document, report, deck or client deliverable | The 22-section structure below, saved as files. |
 
 Rules that apply in every mode:
-- **Ask before writing.** If a decision-changing fact is missing, ask 3 to 5 targeted questions first (see section 1). Stop after the questions; do not also draft a long answer on guesses.
-- **Files over chat.** Anything longer than about a page goes into a file. Reply in chat with a short summary (5 to 10 lines), the file path and the open questions. Do not paste the document into the reply as well.
-- **Load only what the request needs.** Read at most 1 or 2 references per request, jumping to the relevant section from the reference's Contents list. Read a template only when producing that deliverable.
+- **Answer first; ask only when blocked.** Follow section 1 rule 1: state assumptions, give the design, end with the questions that would change it. Stop after questions only when no design is possible without them.
+- **The reply must stand alone.** In Quick and Standard mode put the recommendation, the design and the key decisions with their trade-offs in the chat reply itself (about one to two pages), so the user can judge it without opening anything. Use files only for Full mode, decks, diagrams, IaC and other deliverables the user asked for, or content too long for the reply; then still summarise the essentials in the reply and name the file.
+- **Load only what the request needs.** For a Quick answer, read the one most relevant reference. Otherwise read the files in the section 3 row that best matches the request, and open another row's files only when a decision depends on them. Jump to the relevant section from each reference's Contents list. Read a template only when producing that deliverable.
 - **Do not restate.** Do not repeat the question, earlier decisions or the same facts in several sections; link to them instead.
-- **Remember decisions** in `project-context.md` (see below) so later turns do not re-derive them.
+- **Remember decisions** in `project-context.md` when the user wants that file (see below), so later turns do not re-derive them.
 
 ### Project context file
 
-Keep one short file, `project-context.md`, next to the deliverables (create it on the first substantial answer). Keep it under about 60 lines: objective, constraints, confirmed answers, assumptions (each labelled Verified, Estimated or Assumed), decisions made (one line each, with the ADR file if any), open questions, files produced. At the start of a follow-up turn, read it instead of re-deriving or re-asking; update it at the end of any turn that changes something. Never put secrets, credentials or personal data in it.
+`project-context.md` is one short file next to the deliverables. Create it when the user asked for files or for a multi-step engagement; otherwise offer it in one line and create it only if they agree. Keep it under about 60 lines: objective, constraints, confirmed answers, assumptions (each labelled Verified, Estimated or Assumed), decisions made (one line each, with the ADR file if any), open questions, files produced. When it exists, read it at the start of a follow-up turn instead of re-deriving or re-asking, and update it at the end of any turn that changes something. Never put secrets, credentials or personal data in it.
 
 ### Content standards
 
@@ -111,6 +111,9 @@ General rules:
 - Lead with the answer. Executives read the first paragraph; engineers read the detail.
 - Use tables for comparisons, registers and matrices. Use diagrams for structure and flow.
 - Give estimates (effort, time, cost) as ranges with the assumptions that drive them.
+- Every design that connects on-prem to a cloud includes the DNS resolution table from section 8 of `references/hybrid-cloud.md`: one row per direction for each cloud (on-prem resolving cloud names, cloud resolving on-prem names).
+- Every design that replaces or moves something already running includes a cutover table: workload, cutover method, expected downtime, rollback trigger, rollback steps and time to roll back. Check each row against the downtime the user allows.
+- Every Kubernetes platform design includes a version upgrade table: cluster (in upgrade order, non-production first), cadence, method, checks before, rollback, and owner with time per upgrade. One row per cluster you recommend. Section 13 of `references/kubernetes.md` says how to fill it in.
 - End with numbered open questions and concrete next steps.
 - Save substantial deliverables as files (Markdown documents, `.pptx`, diagram sources, IaC trees) rather than only printing them.
 
@@ -184,7 +187,7 @@ Read `references/finops.md`. Never state an exact price from memory. Build cost 
 
 ## 10. Research and validation
 
-For version-sensitive facts (service availability by region, limits, Kubernetes versions, Terraform provider arguments, deprecations, product renames, pricing), verify against official documentation when tools allow and cite the page. Preferred sources: official AWS, Azure and Google Cloud docs, Kubernetes and CNCF docs, HashiCorp/OpenTofu docs, OpenTelemetry, NIST, CIS, OWASP. If you cannot verify, say so and tell the user what to check. The reference files flag facts known to change; treat them as starting points, not final answers.
+For version-sensitive facts (service availability by region, limits, Kubernetes versions, Terraform provider arguments, deprecations, product renames, pricing), verify against official documentation when tools allow and cite the page. Preferred sources: official AWS, Azure and Google Cloud docs, Kubernetes and CNCF docs, HashiCorp/OpenTofu docs, OpenTelemetry, NIST, CIS, OWASP. Check only the facts the recommendation depends on, run only a few searches at a time, and write the answer once each of those facts has a good source instead of re-checking facts you already have. If you cannot verify, say so and tell the user what to check. The reference files flag facts known to change; treat them as starting points, not final answers.
 
 ## 11. Final quality check
 
@@ -194,6 +197,9 @@ Before delivering a substantial output, confirm:
 - [ ] Simpler options were considered and rejected for a stated reason.
 - [ ] Security, operations, DR and cost are addressed, not just the happy path.
 - [ ] No unverified numbers presented as facts; prices and limits are cited or marked.
+- [ ] Hybrid designs: the DNS resolution table covers both directions for every cloud.
+- [ ] Replacing or moving a live system: the cutover table has a rollback for every workload, inside the allowed downtime.
+- [ ] Kubernetes platforms: the reply itself has the upgrade table, with an order, a cadence and an owner for every cluster.
 - [ ] Diagrams match the text; boundaries and flow directions are shown.
 - [ ] Code is labelled with its maturity and passes the validator where it was run.
 - [ ] Estimates are ranges with assumptions.

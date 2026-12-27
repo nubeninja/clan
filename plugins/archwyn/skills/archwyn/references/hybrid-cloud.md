@@ -91,9 +91,22 @@ Design steps (details in `networking.md`):
 3. Resilience: two physically diverse circuits in different provider locations for critical workloads; VPN as backup; BGP with BFD; follow each provider's resiliency guidance.
 4. Routing: BGP communities/AS path prepending/local preference for path control; avoid asymmetric routing through stateful firewalls; summarise prefixes; check route limits per provider (verify).
 5. IP plan: no overlaps between on-prem and cloud; reserve cloud supernets in enterprise IPAM.
-6. DNS: conditional forwarding both ways (on-prem DNS forwards cloud private zones to cloud resolvers; cloud resolvers forward corporate domains to on-prem DNS).
+6. DNS: conditional forwarding both ways. Fill in the DNS resolution table below.
 7. Security: encryption over private circuits where required (MACsec or IPsec), firewall inspection at the boundary, segmentation per environment.
 8. Lead times: dedicated circuits and cross-connects can take weeks to months; start procurement in the Mobilize phase.
+
+**DNS resolution table (required in every hybrid design).** Without it, connected networks still fail at name lookup: migrated apps cannot find on-prem databases or domain controllers, and on-prem clients cannot reach private endpoints. Fill in two rows for each cloud in scope:
+
+| Direction | Names | Forwarded from | Forwarded to |
+|---|---|---|---|
+| On-prem to AWS | Private hosted zones, interface endpoint names | On-prem DNS conditional forwarders | Route 53 Resolver inbound endpoint |
+| AWS to on-prem | Corporate and AD domains | Route 53 Resolver outbound endpoint with forwarding rules shared to the VPCs | On-prem DNS servers |
+| On-prem to Azure | Private DNS zones, `privatelink.*` via their public parent zones | On-prem DNS conditional forwarders | Azure DNS Private Resolver inbound endpoint |
+| Azure to on-prem | Corporate and AD domains | Azure DNS Private Resolver outbound endpoint with a forwarding ruleset linked to the VNets | On-prem DNS servers |
+| On-prem to GCP | Private zones | On-prem DNS conditional forwarders | Cloud DNS inbound server policy addresses |
+| GCP to on-prem | Corporate and AD domains | Cloud DNS forwarding zones | On-prem DNS servers |
+
+Then state: redundant resolvers in each direction (for example Route 53 Resolver endpoint IPs in two Availability Zones; check how each provider makes its resolver redundant), DNS (TCP and UDP 53) allowed on the hybrid path and firewalls, no zone forwarded in a loop, and what still resolves when the private circuit is down. When workloads in two clouds call each other by name, add rows for that path too.
 
 ## 9. Hybrid management planes
 

@@ -7,6 +7,10 @@ section below as its GitHub release notes; see [docs/RELEASING.md](../../docs/RE
 
 ## [Unreleased]
 
+### Changed
+
+- Collection starts with a short plan and gives brief progress updates, so long runs are not silent.
+
 ### Added
 
 - First tagged release at 0.1.0. Versions up to and including 0.1.0 shipped from `main` without tags; from now on each release is tagged `audit-evidence-vX.Y.Z` and the marketplace installs that tag.

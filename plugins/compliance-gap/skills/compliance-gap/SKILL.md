@@ -22,6 +22,8 @@ Tell the user, control by control, what the evidence shows they meet, what is pa
 
 ## 2. Collect evidence (read-only)
 
+Before you start, tell the user in a sentence or two what you plan to do. While you work, give a short update alongside your next tool call when you start a new part of the assessment, change your plan, or launch something slow.
+
 Read what exists before asking. Typical technical evidence:
 
 | Area | Where to look |

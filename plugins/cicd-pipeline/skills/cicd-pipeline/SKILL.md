@@ -70,5 +70,6 @@ Run what is available and report the result; say which tools were missing:
 - Never print or commit secret values. Use placeholders such as `<AWS_ROLE_ARN>`.
 - Mark anything you could not verify (an action SHA, a runner label, a cloud role name) as an assumption.
 - Keep the output to the files you changed plus a short summary: what the pipeline does, what the user must set up (OIDC role, environments, reviewers), and what you validated.
+- In that summary, mention every file you changed and anything important that failed, that you assumed, or that you did not read or test. State as fact only what your tool results show.
 
 See `references/github-actions-hardening.md` for a hardened GitHub Actions template and OIDC snippets for AWS, Azure and GCP.
